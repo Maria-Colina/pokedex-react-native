@@ -1,50 +1,202 @@
-# Welcome to your Expo app 👋
+Pokédex React Native
+Aplicación móvil desarrollada con React Native y Expo que consume la PokéAPI para mostrar información de Pokémon mediante listado, búsqueda, detalle, filtros, favoritos y estadísticas.
+Funcionalidades principales
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-## Get started
+Listado inicial de Pokémon obtenido desde PokéAPI.
 
-1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+Carga de al menos 20 Pokémon.
 
-2. Start the app
 
-   ```bash
-   npx expo start
-   ```
+Tarjetas con nombre, imagen, ID y tipos.
 
-In the output, you'll find options to open the app in a
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Pantalla de detalle con imagen oficial, altura, peso, experiencia base, tipos, habilidades y estadísticas.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-## Get a fresh project
+Buscador por nombre.
 
-When you're ready, run:
 
-```bash
-npm run reset-project
-```
+Control de errores.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
 
-## Learn more
+Indicadores de carga.
 
-To learn more about developing your project with Expo, look at the following resources:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Paginación para cargar más Pokémon.
 
-## Join the community
 
-Join our community of developers creating universal apps.
+Filtro por tipo.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+Favoritos persistentes con AsyncStorage.
+
+
+Pantalla independiente de favoritos.
+
+
+Colores dinámicos según el tipo de Pokémon.
+
+
+Animaciones suaves en las tarjetas.
+
+
+Diseño responsive y visualmente cuidado.
+
+
+Tecnologías utilizadas
+
+
+React Native
+
+
+Expo
+
+
+Expo Router
+
+
+TypeScript
+
+
+PokéAPI
+
+
+AsyncStorage
+
+
+React Native Reanimated
+
+
+StyleSheet
+
+
+Endpoints utilizados
+Listado de Pokémon
+https://pokeapi.co/api/v2/pokemon?limit=20&offset=0
+Detalle de un Pokémon
+https://pokeapi.co/api/v2/pokemon/{nombre}
+Ejemplo
+https://pokeapi.co/api/v2/pokemon/pikachu
+Estructura del proyecto
+app/
+├── _layout.tsx
+├── index.tsx
+├── favorites/
+│   └── index.tsx
+└── pokemon/
+└── [name].tsx
+src/
+├── components/
+│   ├── PokemonCard.tsx
+│   ├── PokemonList.tsx
+│   ├── SearchBar.tsx
+│   ├── StatBar.tsx
+│   └── TypeFilter.tsx
+├── screens/
+│   ├── DetailScreen.tsx
+│   ├── FavoritesScreen.tsx
+│   └── HomeScreen.tsx
+├── services/
+│   └── pokemonService.ts
+├── storage/
+│   └── favoritesStorage.ts
+├── theme/
+│   └── pokemonTypes.ts
+└── types/
+└── pokemon.ts
+Instalación y ejecución
+Instalar dependencias:
+npm install
+Ejecutar la aplicación:
+npx expo start
+Abrir en navegador:
+w
+También puede ejecutarse en dispositivo físico mediante Expo Go o en emulador Android.
+Explicación del funcionamiento
+La pantalla principal carga un listado inicial de Pokémon desde PokéAPI. Para cada Pokémon se consulta su detalle y se muestra en una tarjeta con imagen oficial, número, nombre y tipos.
+El usuario puede buscar un Pokémon concreto por nombre. Si el campo está vacío o el Pokémon no existe, la aplicación muestra un mensaje claro.
+Al pulsar una tarjeta se abre la pantalla de detalle, donde se muestran los datos principales del Pokémon: ID, imagen, altura, peso, experiencia base, tipos, habilidades y estadísticas.
+La aplicación permite marcar Pokémon como favoritos. Estos favoritos se guardan localmente con AsyncStorage y pueden consultarse desde una pantalla independiente.
+Además, se incluye paginación, filtro por tipo, diseño visual por colores según el tipo de Pokémon y animaciones suaves para mejorar la experiencia de usuario.
+Requisitos cumplidos
+
+
+Aplicación React Native.
+
+
+Componentes funcionales.
+
+
+Uso de useState y useEffect.
+
+
+Uso de FlatList.
+
+
+Consumo de API REST con fetch.
+
+
+Servicio separado para conexión con la API.
+
+
+Navegación entre pantallas.
+
+
+Pantalla principal.
+
+
+Pantalla de detalle.
+
+
+Buscador.
+
+
+Gestión de errores.
+
+
+Indicador de carga.
+
+
+Estilos con StyleSheet.
+
+
+Ejecución en Expo.
+
+
+Mejoras opcionales implementadas
+
+
+Paginación.
+
+
+Filtro por tipo.
+
+
+Favoritos.
+
+
+Pantalla de favoritos.
+
+
+Persistencia con AsyncStorage.
+
+
+Diseño responsive.
+
+
+Mejora visual de tarjetas.
+
+
+Colores por tipo.
+
+
+Estadísticas visuales.
+
+
+Animaciones.
+
+
+TypeScript.
+
